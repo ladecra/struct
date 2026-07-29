@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://struct-index.dev/schemas/manifest.v1.schema.json",
+  "title": "StructIndexManifestV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "document", "sections", "blocks"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "meta"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^sha256:" },
+        "title": { "type": ["string", "null"] },
+        "meta": { "type": "object" }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/section" }
+    },
+    "blocks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/block" }
+    }
+  },
+  "$defs": {
+    "sectionKind": {
+      "enum": [
+        "document",
+        "section",
+        "part",
+        "article",
+        "appendix",
+        "toc",
+        "front-matter",
+        "back-matter",
+        "unknown"
+      ]
+    },
+    "blockKind": {
+      "enum": [
+        "heading",
+        "paragraph",
+        "list",
+        "list-item",
+        "table",
+        "figure",
+        "code",
+        "link",
+        "other"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "anchor",
+        "label",
+        "level",
+        "kind",
+        "confidence",
+        "method"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "anchor": { "type": "string", "pattern": "^#" },
+        "label": { "type": "string" },
+        "parentId": { "type": ["string", "null"] },
+        "level": { "type": "integer", "minimum": 0 },
+        "kind": { "$ref": "#/$defs/sectionKind" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "method": { "type": "string" },
+        "meta": { "type": "object" }
+      }
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "anchor",
+        "sectionId",
+        "order",
+        "kind",
+        "text",
+        "confidence",
+        "method"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "anchor": { "type": "string", "pattern": "^#" },
+        "sectionId": { "type": "string" },
+        "order": { "type": "integer", "minimum": 0 },
+        "kind": { "$ref": "#/$defs/blockKind" },
+        "text": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "method": { "type": "string" },
+        "meta": { "type": "object" }
+      }
+    }
+  }
+}

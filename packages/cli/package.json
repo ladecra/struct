@@ -1,0 +1,22 @@
+{
+  "name": "@struct-index/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "struct-index": "./dist/main.js",
+    "stindex": "./dist/main.js"
+  },
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@struct-index/ingest-html": "0.1.0",
+    "@struct-index/report": "0.1.0",
+    "@struct-index/struct-core": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "typescript": "^5.8.3"
+  }
+}
